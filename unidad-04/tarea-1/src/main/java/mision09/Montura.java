@@ -1,13 +1,54 @@
 package mision09;
 
+import java.util.Objects;
+
 /**
- * Representa una montura del videojuego.
- * @author Alumno
- * @version 1.0
+ * Representa una montura que gasta energia cada vez que viaja.
+ * @author ahdodev
  */
 public class Montura {
-    // TODO: Declara los atributos según el README.
-    // TODO: Implementa el constructor si corresponde.
-    // TODO: Implementa los métodos de la misión.
-    // TODO: Sobrescribe toString(), equals() y hashCode().
+    private final String nombre;
+    private int energia;
+
+    public Montura(String nombre, int energia) {
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("Nombre no válido");
+        }
+        if (energia < 0 || energia > 100) {
+            throw new IllegalArgumentException("Energia no válido");
+        }
+        this.nombre = nombre;
+        this.energia = energia;
+    }
+
+    public boolean viajar() {
+        if (energia < 30) {
+            return false;
+        }
+        energia = energia - 30;
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return nombre + " | energia: " + energia;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Montura otra = (Montura) obj;
+        return Objects.equals(nombre, otra.nombre);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(nombre);
+    }
 }
+

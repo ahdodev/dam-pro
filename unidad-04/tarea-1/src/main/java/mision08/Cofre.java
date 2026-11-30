@@ -1,13 +1,52 @@
 package mision08;
 
-/**
- * Representa un cofre del videojuego.
- * @author Alumno
- * @version 1.0
- */
+import java.util.Objects;
+
 public class Cofre {
-    // TODO: Declara los atributos según el README.
-    // TODO: Implementa el constructor si corresponde.
-    // TODO: Implementa los métodos de la misión.
-    // TODO: Sobrescribe toString(), equals() y hashCode().
+    private final String nombre;
+    private int monedas;
+    private boolean abierto;
+
+    public Cofre(String nombre, int monedas) {
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("Nombre no válido");
+        }
+        if (monedas <= 0) {
+            throw new IllegalArgumentException("Monedas no válido");
+        }
+        this.nombre = nombre;
+        this.monedas = monedas;
+        this.abierto = false;
+    }
+
+    public int abrir() {
+        if (abierto) {
+            return 0;
+        }
+        abierto = true;
+        return monedas;
+    }
+
+    @Override
+    public String toString() {
+        return nombre + " | monedas: " + monedas + " | abierto: " + abierto;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Cofre otro = (Cofre) obj;
+        return Objects.equals(nombre, otro.nombre);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(nombre);
+    }
 }
+

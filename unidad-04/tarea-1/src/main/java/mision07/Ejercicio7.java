@@ -1,19 +1,36 @@
 package mision07;
 
 /**
- * Programa de prueba de la misión 7.
- * @author Alumno
- * @version 1.0
+ * Programa de prueba de la mision 7.
+ * @author ahdodev
  */
 public class Ejercicio7 {
-    /**
-     * Punto de entrada del programa.
-     * @param args argumentos de la línea de comandos
-     */
     public static void main(String[] args) {
-        System.out.println("Misión 07: proyecto preparado");
-        // TODO: Crea los objetos con nombres descriptivos.
-        // TODO: Ejecuta las pruebas indicadas en el README.
-        // Elimina el mensaje inicial cuando hayas completado las pruebas.
+        Armadura alpha = new Armadura("Alpha", 80);
+        System.out.println(alpha);
+        System.out.println(alpha.recibirGolpe());
+        System.out.println(alpha.recibirGolpe());
+        System.out.println(alpha);
+
+        Armadura otraAlpha = new Armadura("Alpha", 100);
+        Armadura beta = new Armadura("Beta", 50);
+        System.out.println("Misma referencia: " + (alpha == otraAlpha));
+        System.out.println("Iguales: " + alpha.equals(otraAlpha));
+        System.out.println("Distintos: " + alpha.equals(beta));
+        System.out.println("Null: " + alpha.equals(null));
+        System.out.println("Otra clase: " + alpha.equals("Alpha"));
+        System.out.println("Mismo hash: " + (alpha.hashCode() == otraAlpha.hashCode()));
+
+        try {
+            new Armadura("Alpha", 101);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            new Armadura("   ", 50);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }
+
